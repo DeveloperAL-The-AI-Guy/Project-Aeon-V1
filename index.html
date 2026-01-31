@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Project Aeon | Cinematic Engine</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        /* --- PALETTE: THE VOID --- */
+        --color-void: #050505;
+        --color-surface: #121212;
+        --color-surface-glass: rgba(20, 20, 20, 0.6);
+        --color-text-primary: #f0f0f0;
+        --color-text-muted: #888888;
+        --color-border: rgba(255, 255, 255, 0.08);
+
+        /* --- ACCENT: PRECISION TEAL --- */
+        --color-accent: #00f0ff;
+        --color-accent-glow: rgba(0, 240, 255, 0.4);
+        --color-accent-dim: rgba(0, 240, 255, 0.1);
+
+        /* --- TYPOGRAPHY --- */
+        --font-sans: 'Inter', system-ui, sans-serif;
+        --font-mono: 'JetBrains Mono', monospace;
+
+        --size-fluid-h1: clamp(2.5rem, 5vw + 1rem, 6rem);
+        --size-fluid-h2: clamp(1.8rem, 3vw + 1rem, 4rem);
+        --size-body: clamp(1rem, 1vw + 0.5rem, 1.125rem);
+
+        /* --- GEOMETRY --- */
+        --radius-pill: 9999px;
+        --radius-orb: 50%;
+        --radius-panel: 24px;
+
+        /* --- Z-LAYERS --- */
+        --z-void: 0;
+        --z-atmosphere: 10;
+        --z-engine: 20;
+        --z-content: 30;
+        --z-hud: 40;
+        --z-cursor: 50;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        background-color: var(--color-void);
+        color: var(--color-text-primary);
+        font-family: var(--font-sans);
+        scroll-behavior: smooth;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+
+      body {
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      /* Scrollbar styling for a cleaner look */
+      ::-webkit-scrollbar {
+        width: 6px;
+        background: var(--color-void);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--color-surface);
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--color-text-muted);
+      }
+
+      /* UTILITIES */
+      .mono { font-family: var(--font-mono); }
+      .text-accent { color: var(--color-accent); }
+      .text-muted { color: var(--color-text-muted); }
+      .uppercase { text-transform: uppercase; letter-spacing: 0.05em; }
+      
+      /* GLOBAL ANIMATIONS */
+      @keyframes fade-in-up {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      @keyframes pulse-ring {
+        0% { transform: scale(1); opacity: 0.3; }
+        50% { transform: scale(1.05); opacity: 0.5; }
+        100% { transform: scale(1); opacity: 0.3; }
+      }
+      
+      @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
